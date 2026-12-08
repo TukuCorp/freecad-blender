@@ -573,3 +573,44 @@ most of this session's value was in the second category.
   therefore now render as wood boarding. That is faithful to the spec as
   written; if the intent was floors only, the fix is in the design's
   `finishes` block, not in the resolver.
+
+## Plan — 2026-12-08 SolidCraft evaluation and setup
+
+Goal: install SolidCraft here (this machine + this repo), prove it on a real
+design from this repo, and write an honest comparison against the existing
+tools (Blender 4.1 legacy-EEVEE pipeline; retired FreeCAD pipeline).
+
+- [x] Install the SolidCraft CLI headlessly (portable ZIP 0.58.0, SHA-256 verified —
+      the PyPI wheel initially tried via `uv tool install` lags at 0.53.0 and was
+      removed; no Rust source build — no cargo on this machine; no admin MSI)
+- [x] Smoke test: `solidcraft-cli commands` lists 1,124 commands; an analytic script
+      (40×30 sketch extruded 20) measures exactly 24,000 mm³ in 64 ms
+- [x] Register the SolidCraft MCP server for OpenCode (project `opencode.json`,
+      headless, `--allow-path` scoped to the eval `mcp-out/` dir); config parses
+      and the server answers live in-session
+- [x] Bridge probe: `tubehouse-mini` compiled → 121 `solid.box` commands → STEP/GLB/
+      `.sc` + iso snapshot; SolidCraft volume 71,629,250,000 mm³ and bbox match the
+      python-side sums exactly (kernel 2,988 ms; full run 29.5 s vs 155.0 s Blender)
+- [x] Write the comparison (`research/solidcraft-2026-12-08/COMPARISON.md`): kernel,
+      formats, rendering, automation/MCP, hardware fit, maturity, recommendation
+- [x] Verify: 329 pytest passed (2 skipped), ruff clean; snapshot PNG inspected;
+      MCP stdio probe (initialize/tools/list/box/measure/export) passes
+
+## Review — 2026-12-08 SolidCraft setup and comparison
+
+SolidCraft 0.58.0 portable installed at
+`C:/Users/tukum/Blender/solidcraft-0.58.0-windows-x64-portable/` (SHA-256 verified
+against the release `SHA256SUMS.txt`; binaries unsigned — SmartScreen expected on
+first GUI launch). Project `opencode.json` registers the headless MCP server with
+`--allow-path` scoped to `research/solidcraft-2026-12-08/mcp-out/`; it went live
+in-session and answered inspect/find_commands. Full write-up:
+`research/solidcraft-2026-12-08/COMPARISON.md` (probes, artifacts, reproduce block).
+
+Measured on this machine: analytic sketch+extrude exact (24,000 mm³, 64 ms);
+`tubehouse-mini` bridge (121 boxes) exact volume/bbox vs Python sums, STEP+GLB+
+`.sc` in 29.5 s wall (2,988 ms kernel) vs 155.0 s for the Blender build of the
+same fixture; GPU snapshot renderer selects the UHD 620 hardware tier that
+Blender 4.5 cannot use. Recommendation recorded in the comparison: keep
+homedesign+Blender as source of truth for drawings/renders/brief; use SolidCraft
+downstream for STEP/B-rep, exact mass properties and MCP-built parts; promote
+the bridge probe into `src/` only if that downstream path is adopted.

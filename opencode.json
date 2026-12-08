@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "solidcraft": {
+      "type": "local",
+      "command": [
+        "C:/Users/tukum/Blender/solidcraft-0.58.0-windows-x64-portable/solidcraft-0.58.0-windows-x64-portable/solidcraft-cli.exe",
+        "mcp",
+        "--headless",
+        "--allow-path",
+        "C:/Users/tukum/Downloads/freecad-blender/research/solidcraft-2026-12-08/mcp-out"
+      ],
+      "enabled": true
+    }
+  }
+}
