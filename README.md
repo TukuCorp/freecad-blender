@@ -6,19 +6,11 @@ The original FreeCAD pipeline is retired and archived under `docs/archive/`. All
 
 ## Pipeline
 
-```mermaid
-flowchart LR
-    Spec["JSON Spec (spec/)"]
-    Comp["homedesign Compiler and Checks"]
-    CAD["2D Plans, Elevations, Sections (SVG / DXF)"]
-    Blend["Headless Blender (src/homedesign/blender/)"]
-    Out["Renders, GLB Web Viewers (docs/), PDF Brief"]
-
-    Spec --> Comp
-    Comp --> CAD
-    Comp --> Blend
-    Blend --> Out
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg">
+  <img alt="Architecture diagram" src=".github/assets/architecture-light.svg">
+</picture>
 
 - A SolidCraft 0.58 probe sits beside this pipeline, not in it: `research/solidcraft-2026-12-08/` bridges a homedesign spec to SolidCraft CAD commands, and `opencode.json` registers its MCP server. The comparison with this pipeline is in `research/solidcraft-2026-12-08/COMPARISON.md`.
 
