@@ -20,6 +20,8 @@ flowchart LR
     Blend --> Out
 ```
 
+- A SolidCraft 0.58 probe sits beside this pipeline, not in it: `research/solidcraft-2026-12-08/` bridges a homedesign spec to SolidCraft CAD commands, and `opencode.json` registers its MCP server. The comparison with this pipeline is in `research/solidcraft-2026-12-08/COMPARISON.md`.
+
 ## Repository layout
 
 | Path | Purpose |
@@ -47,3 +49,5 @@ Run tests and linter:
 pytest
 ruff check .
 ```
+
+- SolidCraft is optional and separate: the setup above does not change. Its MCP server is configured in `opencode.json` at the repo root, and `research/solidcraft-2026-12-08/COMPARISON.md` lists the probe commands to reproduce the check.
